@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestión de estudiantes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+<div th:replace="~{fragments :: alerts}"></div>
+<main class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Estudiantes</h1>
+        <a class="btn btn-success" th:href="@{/estudiantes/nuevo}">Registrar estudiante</a>
+    </div>
+    <form class="row g-2 mb-4" th:action="@{/}" method="get">
+        <div class="col-md-10">
+            <input class="form-control" type="email" name="correo" th:value="${correoBusqueda}" placeholder="Buscar por correo">
+        </div>
+        <div class="col-md-2 d-grid">
+            <button class="btn btn-outline-primary" type="submit">Buscar</button>
+        </div>
+    </form>
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-primary">
+            <tr><th>Nombre</th><th>Apellido</th><th>Correo</th><th>Universidad</th><th>Semestre</th><th>Acciones</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="estudiante : ${estudiantes}">
+                <td th:text="${estudiante.nombre}"></td>
+                <td th:text="${estudiante.apellido}"></td>
+                <td th:text="${estudiante.correo}"></td>
+                <td th:text="${estudiante.universidad}"></td>
+                <td th:text="${estudiante.semestre}"></td>
+                <td>
+                    <a class="btn btn-sm btn-warning" th:href="@{/estudiantes/editar/{correo}(correo=${estudiante.correo})}">Editar</a>
+                    <form class="d-inline" th:action="@{/estudiantes/eliminar/{correo}(correo=${estudiante.correo})}" method="post" onsubmit="return confirm('¿Eliminar estudiante?')">
+                        <button class="btn btn-sm btn-danger" type="submit">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(estudiantes)}"><td colspan="6" class="text-center">No hay estudiantes registrados.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
